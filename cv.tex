@@ -1,0 +1,234 @@
+% !TEX program = xelatex
+%==============================================================================
+% CV académique — Mathieu Rivière — 2026
+% Compilation : XeLaTeX (fontspec + polices OpenType chargées par fichier)
+%   cd ~/Documents/CV && latexmk -xelatex cv.tex
+% Contenu : source de vérité = cv_mathieu_riviere_2026.md (main_vault Obsidian)
+%==============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+%---- langue & polices --------------------------------------------------------
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+
+% EB Garamond chargée PAR FICHIER : fontconfig ne l'expose pas sur ce Mac,
+% donc \setmainfont{EB Garamond} (par nom) échoue. Les .otf sont dans le texmf.
+\setmainfont{EBGaramond-Regular.otf}[
+  ItalicFont      = EBGaramond-Italic.otf,
+  BoldFont        = EBGaramond-Bold.otf,
+  BoldItalicFont  = EBGaramond-BoldItalic.otf,
+  Numbers         = OldStyle]
+
+\usepackage{microtype}
+% Étirement de dernier recours : évite les petits débordements en marge
+% (overfull hbox) sur les lignes denses (listes de compétences, URLs).
+\setlength{\emergencystretch}{2.5em}
+
+%---- géométrie & couleurs ----------------------------------------------------
+\usepackage[a4paper,top=1.9cm,bottom=1.9cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{2A4B7C}   % bleu académique sobre (liens)
+\definecolor{rulegray}{HTML}{888888}
+
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.1em}
+\setlength{\parindent}{0pt}
+
+%---- liens -------------------------------------------------------------------
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  colorlinks   = true,
+  urlcolor     = accent,
+  linkcolor    = accent,
+  pdfauthor    = {Mathieu Rivière},
+  pdftitle     = {CV — Mathieu Rivière},
+  pdfsubject   = {Curriculum vitæ académique — humanités numériques}}
+
+%==============================================================================
+% MACROS DE MISE EN FORME
+%==============================================================================
+
+% Titre de section : petites capitales espacées + filet fin pleine largeur.
+\newcommand{\cvsection}[1]{%
+  \vspace{12pt}%
+  {\large\scshape\addfontfeatures{LetterSpace=3.0}#1}\par
+  \vspace{2pt}{\color{rulegray}\hrule height 0.4pt}\vspace{8pt}%
+}
+
+% Entrée à deux colonnes : dates à gauche (italique), contenu à droite.
+\newlength{\datewidth}\setlength{\datewidth}{0.155\textwidth}
+\newlength{\bodywidth}\setlength{\bodywidth}{0.815\textwidth}
+\newcommand{\entry}[2]{%
+  \noindent
+  \begin{minipage}[t]{\datewidth}\raggedright\small\itshape\strut #1\end{minipage}%
+  \hfill
+  \begin{minipage}[t]{\bodywidth}\strut #2\end{minipage}%
+  \par\vspace{7pt}%
+}
+
+% Ligne de compétence : intitulé en gras + contenu.
+\newcommand{\skill}[2]{\noindent\textbf{#1} — #2\par\vspace{4pt}}
+
+% Liens courts réutilisés.
+\newcommand{\site}{\href{https://icimathieu.github.io/}{icimathieu.github.io}}
+\newcommand{\gh}{\href{https://github.com/icimathieu}{github.com/icimathieu}}
+\newcommand{\hf}{\href{https://huggingface.co/icimathieu}{huggingface.co/icimathieu}}
+
+%==============================================================================
+% DOCUMENT
+%==============================================================================
+\begin{document}
+\pagestyle{empty}
+
+%---------------- En-tête ----------------
+{\fontsize{24}{28}\selectfont\scshape\addfontfeatures{LetterSpace=2.0}Mathieu Rivière\par}
+\vspace{3pt}
+{\large Étudiant en M1 « Humanités numériques et computationnelles »}\par
+\vspace{1pt}
+{\color{rulegray}École nationale des chartes \,·\, ENS \,·\, Université PSL}\par
+\vspace{6pt}
+{\small
+\href{mailto:mathieu.riviere@chartes.psl.eu}{mathieu.riviere@chartes.psl.eu}
+\,·\, \site
+\,·\, \gh
+\,·\, \hf}\par
+\vspace{4pt}
+{\color{rulegray}\hrule height 0.6pt}
+
+%---------------- Profil ----------------
+\cvsection{Profil}
+Étudiant en humanités numériques, je travaille à l'application de méthodes
+computationnelles à l'histoire contemporaine~: exploitation de sources
+numérisées (voire numériques) et traitement automatique de la langue. Mon
+\textbf{mémoire d'histoire des sciences} porte sur la \emph{pasteurisation de la
+France métropolitaine} (1870-1914) et croise pastoriens, revues scientifiques,
+presse et parlementaires sous la III\textsuperscript{e}~République~; il mobilise
+scraping, OCR, structuration de corpus, annotation, RAG et classification.
+\par\vspace{4pt}
+\textbf{Je recherche un stage de recherche en humanités numériques.}
+\emph{Perspectives~:} agrégation d'histoire puis doctorat à forte composante
+numérique.
+
+%---------------- Formation ----------------
+\cvsection{Formation}
+
+\entry{2025 –}{%
+  \textbf{Master « Humanités numériques et computationnelles »}\\
+  École nationale des chartes, ENS \& Université PSL\\
+  {\small Séminaires de recherche en histoire et philosophie (EHESS, ENS)~;
+  travaux dirigés d'humanités numériques (ENC)~; cours magistraux de géographie
+  (Sorbonne).}}
+
+\entry{2022 – 2025}{%
+  \textbf{Licence d'histoire} — mention \textbf{Très Bien}\\
+  Université Paris~1 Panthéon-Sorbonne\\
+  {\small Compléments en histoire et informatique~; séminaires d'histoire et de
+  philosophie~; auditeur libre en licence de science politique~; cours du soir
+  au Louvre.}}
+
+\entry{2021 – 2022}{%
+  \textbf{CPGE PCSI} — Lycée Saint-Louis (Paris 6\textsuperscript{e})\\
+  {\small Classé 23\textsuperscript{e}/46.}}
+
+%---------------- Expérience de recherche ----------------
+\cvsection{Expérience de recherche}
+
+\entry{2026 –}{%
+  \textbf{Stage de recherche — reconnaissance d'entités nommées (NER)}\\
+  Projet ANR DECIDON — EPITA · ENC · EHESS\\
+  {\small Étude computationnelle de la vie parlementaire sous la
+  III\textsuperscript{e}~République (1870-1940)~: circulation des problèmes
+  publics entre presse et Parlement et mécanismes de mise à l'agenda.
+  Conception du guide et du schéma d'annotation et coordination des
+  annotations~; sélection, entraînement et inférence de modèles de NER~;
+  à venir~: détection d'évènements. Stage équivalent à 5~mois à temps plein.}}
+
+\entry{Janv. – avr. 2025}{%
+  \textbf{Stage — édition numérique et textométrie}\\
+  Groupe CACTUS, ENS de Lyon\\
+  {\small Participation à l'édition numérique de textes médiévaux de la
+  \href{https://txm-bfm.huma-num.fr/txm/}{Base de Français Médiéval}~: recherche
+  et intégration de métadonnées~; correspondances manuscrits/textes~; relecture
+  d'éditions~; annotation de zones (\emph{bounding boxes}) sur enluminures.}}
+
+%---------------- Projets ----------------
+\cvsection{Projets en humanités numériques (sélection)}
+
+\entry{2026}{%
+  \textbf{Cartes postales du Vaucluse} — pipeline OCR \& cartographie
+  \emph{(Hackathon ENC)}\\
+  {\small OCR de cartes postales par VLMs, extraction et nettoyage de
+  métadonnées, géoréférencement, structuration JSON/CSV et production d'une
+  carte interactive (HTML).}\\
+  {\small\color{rulegray}Dépôt~:
+  \href{https://github.com/icimathieu/vaucluse}{github.com/icimathieu/vaucluse}\\
+  Portfolio~:
+  \href{https://huggingface.co/spaces/icimathieu/cartes_portfolio}{huggingface.co/spaces/icimathieu/cartes\_portfolio}}}
+
+\entry{2025 –}{%
+  \textbf{Mémoire — construction d'un corpus de la pasteurisation} (1870-1914)\\
+  {\small Scraping Gallica et extraction de métadonnées~; OCR de revues
+  scientifiques (fin XIX\textsuperscript{e}–début XX\textsuperscript{e}) avec
+  comparaison de plusieurs modèles~; structuration de corpus et bases de
+  données.}\\
+  {\small\color{rulegray}Dépôts~:
+  \href{https://github.com/icimathieu/scraping_pdf}{scraping\_pdf} ~·~
+  \href{https://github.com/icimathieu/transcription}{transcription}
+  ~·~ Mini-mémoire (PDF)~:
+  \href{https://github.com/icimathieu/latex_memoire/blob/main/memoire/main.pdf}{latex\_memoire}}}
+
+\entry{2025}{%
+  \textbf{Stylométrie oral/écrit} — corpus J.~Bardella\\
+  {\small Comparaison stylométrique entre corpus écrit, oral transcrit et
+  corpus de contrôle~: extraction de traits (n-grammes, mots-fonctions),
+  mesures de distance (cosinus, \emph{Burrows' Delta}), prétraitement et
+  visualisations.}\\
+  {\small\color{rulegray}Dépôt~:
+  \href{https://github.com/icimathieu/stylometrie_bardella_v1}{stylometrie\_bardella\_v1}}}
+
+%---------------- Compétences ----------------
+\cvsection{Compétences techniques}
+
+\skill{Programmation \& data}{Python (numpy, pandas, networkx, scikit-learn,
+  PyTorch, API OpenAI, folium)~; HTML, JavaScript, RSS.}
+\skill{Scraping}{BeautifulSoup (parsing HTML), Selenium (contournement
+  d'anti-bots), Scrapy — presse et archives (Gallica, \emph{Le Monde
+  diplomatique}, Archives du Vaucluse).}
+\skill{OCR, vision \& annotation}{PaddleOCR, Tesseract, pero-ocr, YOLO (local)~;
+  Qwen-VL, Gemini (API)~; Label Studio.}
+\skill{TAL \& textométrie}{TXM, Iramuteq~; n-grammes, mots-fonctions, distances~;
+  classification, NER, RAG, stylométrie, détection d'émotions.}
+\skill{Structuration \& édition}{XML-TEI, XPath, LaTeX~; workflows d'édition
+  numérique~; notions de bases de données.}
+\skill{Outils}{Git/GitHub, Hugging Face, LLMs (via API ou en local).}
+
+%---------------- Langues ----------------
+\cvsection{Langues}
+\textbf{Français} langue maternelle \quad·\quad \textbf{Anglais} C1
+(TOEIC 860, 2020) \quad·\quad \textbf{Allemand} B1–B2.
+
+%---------------- Diffusion ----------------
+\cvsection{Diffusion \& vulgarisation}
+
+\entry{2023 –}{%
+  \textbf{\href{https://www.youtube.com/@LHistosef/videos}{Histosef}} — vidéaste\\
+  {\small Production de contenus audiovisuels de vulgarisation historique sur
+  YouTube, à partir de lectures scientifiques et d'essais.}}
+
+\entry{2024 –}{%
+  \textbf{L'Ouvreuse} (webzine, Sorbonne) — rédacteur}
+
+%---------------- Autres expériences ----------------
+\cvsection{Autres expériences}
+
+\entry{2023, 2024}{%
+  \textbf{Agent d'accueil et de surveillance}\\
+  Musée d'art et d'histoire Baron Gérard, Bayeux}
+
+\entry{2022 – 2023}{%
+  \textbf{Cours particuliers}\\
+  {\small Mathématiques et disciplines scientifiques (niveau lycée).}}
+
+\end{document}

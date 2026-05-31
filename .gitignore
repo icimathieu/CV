@@ -1,0 +1,20 @@
+# Auxiliaires LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+
+# macOS
+.DS_Store
+
+# On garde cv.pdf (livrable)
