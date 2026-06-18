@@ -50,10 +50,19 @@ compilé en PDF, à partir du CV markdown existant.
 ```
 CV/
 ├── CLAUDE.md          # ce fichier
-├── cv.tex             # le CV académique (cible compile, XeLaTeX)
-├── .gitignore         # auxiliaires LaTeX ignorés
-└── cv_mathieu_riviere_2026_from_markdown.pdf   # ancien PDF (pandoc), référence
+├── cv.tex             # LE CV (XeLaTeX, EB Garamond — sobre/formel) — cible compile
+├── cv.pdf             # le livrable
+├── .gitignore         # auxiliaires LaTeX ignorés (recréés à chaque compile)
+└── cv_mathieu_riviere_2026_from_markdown.pdf   # ancien export pandoc (à supprimer ?)
 ```
+
+### Décision de style (01/06/2026)
+
+4 variantes de style ont été explorées (« Alégoria » serif Alegreya,
+« Manifeste » grotesque Fira Sans, « Latérale » bandeau IBM Plex 2 colonnes,
+« Grille » Inter minimal) **puis supprimées** : Mathieu veut **du sobre et du
+formel** et garde `cv.tex` (EB Garamond, une colonne). Ne pas reproposer de
+maquettes « designées » sans qu'il le demande.
 
 ## 5. Conventions techniques
 
@@ -118,9 +127,28 @@ Le `cv.tex` contient du contenu **pas encore** dans le markdown source :
   détection d'évènements. **Équivalent 5 mois temps plein.**
 - `pero-ocr` ajouté aux compétences OCR (vient du mémoire, à confirmer).
 - « Français langue maternelle » (évident, hors markdown).
+- **Stylométrie Bardella retirée** du CV (01/06/2026), remplacée par le projet
+  **FromLego2Hero** : projet de groupe (cours de Python), reconstitution de
+  mosaïques fragmentées (tesselles) par VLM et/ou GNN, génération de données
+  synthétiques (mosaïques Lego) + dégradation de données pour le transfert
+  d'apprentissage ; soumis à une conférence d'humanités numériques. Daté 2026
+  (à confirmer), sans lien de dépôt (non fourni).
+- **Ajouts du 01/06/2026** : mémoire codirigé par **Anne Rasmussen** (EHESS) &
+  **Marie Puren** (EPITA, ENC) — nommés dans l'entrée projet « Mémoire ».
+  Mathieu est **membre de la Junior-Entreprise CartaData** (cité en Formation +
+  projet Vaucluse). Compétences ajoutées : SQL ; graphes de connaissances & GNN ;
+  génération de données synthétiques (augmentation/dégradation) ; IIIF & APIs
+  patrimoniales (Gallica/BnF) ; conception de schémas & guides d'annotation ;
+  pilotage de machines distantes/serveurs (SSH). Titres de publications en
+  italique (*L'Ouvreuse*, *Le Monde diplomatique*).
+- **Gotcha typo** : la césure française coupe les acronymes (« EPI-TA ») →
+  emballer dans `\mbox{...}` (fait pour EPITA).
 
 ## 6. À faire / pistes
 
-- [ ] Validation du style par Mathieu (police, 1 vs 2 colonnes, longueur).
+- [x] Style validé : EB Garamond sobre, une colonne, 2 pages.
+- [ ] **Suggéré, en attente de Mathieu** : section « Communications / Publications »
+  (sortir la soumission FromLego2Hero + le mini-mémoire) ; LinkedIn/ORCID dans
+  l'en-tête ; ligne « carnet de recherche » (blog du site) ; résultat éventuel
+  du hackathon ENC.
 - [ ] Éventuelle version anglaise.
-- [ ] Éventuel `git init` (non fait : à sa demande).

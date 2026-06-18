@@ -1,4 +1,7 @@
-# Auxiliaires LaTeX
+# Auxiliaires LaTeX — désormais confinés dans build/ par .latexmkrc
+build/
+
+# (au cas où une compilation hors latexmk en laisse à la racine)
 *.aux
 *.log
 *.out
@@ -17,4 +20,6 @@
 # macOS
 .DS_Store
 
-# On garde cv.pdf (livrable)
+# Claude
+claude/
+claude.md
