@@ -118,7 +118,7 @@ and computational component.
   course “A History of AI (1940-2026)” (M.~Husson, 2026-2027).\\
   Designed the “Alumni” page of the master's website
   (\href{https://hn.chartes.psl.eu}{hn.chartes.psl.eu}).\\
-  CartaData junior enterprise: president since Nov.~2026, after six months as
+  CartaData (aspiring junior enterprise): president since Nov.~2026, after six months as
   a consultant.}}
 
 \entry{2022 – 2025}{%
@@ -176,13 +176,15 @@ and computational component.
 
 \entry{May – Aug. 2026}{%
   \textbf{FromLego2Hero} — mosaic reconstruction\\
-  {\small Group project (Python course): reconstruction of fragmented mosaics
-  with VLMs and/or graph neural networks (GNNs). In charge of the corpus:
-  synthetic data generation (Lego mosaics, 200,000 instances) and controlled
-  degradation for transfer learning to real mosaics. Submitted to an
-  international digital humanities conference.}\\
+  {\small Group project (Python course). In charge of the corpus and the data
+  paper: 24,000 public-domain paintings (WikiArt, Wikidata) turned into brick
+  mosaics and fragmented; 8~configurations × 5~levels (120,000 instances),
+  computed labels. Evaluation (segmentation, adjacency, pose) and baselines
+  (greedy: 100 → 69\,\% solved from level~0 to~4; YOLO11n-seg: mAP50-95 0.97).
+  Submitted to an international digital humanities conference.}\\
   {\small\color{rulegray}Dataset:
-  \href{https://huggingface.co/datasets/icimathieu/forge-ds-2026}{huggingface.co/datasets/icimathieu/forge-ds-2026}}}
+  \href{https://huggingface.co/datasets/icimathieu/lego2hero-v4}{lego2hero-v4}
+  ~·~ Code: \href{https://github.com/icimathieu/lego2hero}{lego2hero}}}
 
 \entry{June 2026}{%
   \textbf{“Structured Data” and “Spatialization” workshops} — co-facilitation\\
@@ -197,7 +199,7 @@ and computational component.
 
 \entry{Jan. – Apr. 2026}{%
   \textbf{Vaucluse postcards} — VLM pipeline \& mapping
-  (ENC hackathon and CartaData junior enterprise)\\
+  (ENC hackathon and CartaData, an aspiring junior enterprise)\\
   {\small Postcard OCR with VLMs, metadata extraction and cleaning, database
   querying via API as a safeguard, georeferencing, JSON/CSV structuring and
   interactive map (HTML). Pipeline being generalized to other archival
